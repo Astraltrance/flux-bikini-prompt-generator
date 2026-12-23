@@ -14,7 +14,7 @@ Most random generators just throw words together. You get sunglasses at dusk, a 
 
 Here the parts fit together. The prompt only names what can be seen in the pose, and choices that clash are ruled out before you get to them.
 
-> A woman in her late twenties with honey skin, long wavy copper red hair, a medium bust and a warm natural smile, wearing an emerald green halterneck bikini with gold hardware, standing relaxed with one hand on her hip on seaside rocks below a colorful Amalfi Coast village. Warm golden-hour sunlight casts long soft shadows. Full-length shot. High-end swimwear editorial photography with realistic skin texture.
+> Full-body view from head to toe, with both feet and the ground beneath them visible. A woman in her late twenties with honey skin, long wavy copper red hair, a medium bust and a warm natural smile, wearing an emerald green halterneck bikini with gold hardware, standing relaxed with one hand on her hip on seaside rocks below a colorful Amalfi Coast village. Warm golden-hour sunlight casts long soft shadows. High-end swimwear editorial photography with realistic skin texture.
 
 ## What you get
 
@@ -22,7 +22,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 - **A figure that shows what you are changing.** Pick a new bikini color and the bikini lights up in it. Pick a pose from behind and she turns around.
 - **A prompt you can click.** Click any phrase to see every alternative for it.
 - **Up to 500 unique prompts at once**, ready to paste into ComfyUI.
-- **Full sentences in a steady order**, from the woman and the bikini to the light and the style.
+- **Framing up front.** The framing opens every prompt and names what should be in the picture, such as her feet and the ground.
 
 ## Plenty to choose from
 
@@ -42,6 +42,8 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 2. Click **New random prompt** until you find something you like.
 3. Lock what you want to keep with the padlock, and keep shuffling.
 4. Click **Copy** and paste the prompt into Flux.
+
+**Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt.
 
 **Want her seen from behind?** Pick the pose **Walking away** or **Back to camera**. With **Walking, any angle** and **Not specified**, Flux picks the angle itself.
 
