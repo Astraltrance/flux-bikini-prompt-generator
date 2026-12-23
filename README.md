@@ -1,50 +1,50 @@
-# Bikinipromptar för Flux
+# Bikini Prompts for Flux
 
-**Från idé till färdig Flux-prompt med ett klick.** Välj det du bryr dig om, lås det och låt generatorn hitta på resten.
+**From idea to finished Flux prompt in one click.** Pick what matters to you, lock it, and let the generator come up with the rest.
 
-### [▶ Öppna generatorn](https://astraltrance.github.io/flux-bikini-prompt-generator/)
+### [▶ Open the generator](https://astraltrance.github.io/flux-bikini-prompt-generator/)
 
-![Generatorn med listan över val till vänster, figuren i mitten och alla bikinifärger till höger](bilder/generator.webp)
+![The generator, with the list of choices on the left, the figure in the middle and all bikini colors on the right](images/generator.webp)
 
-*A prompt generator for swimwear fashion photos of adult women, made for Flux and ComfyUI. Swedish interface, English prompts.*
+A free text-to-image prompt generator for Flux and ComfyUI, made for swimwear fashion photos of adult women. It runs in your browser, with nothing to install.
 
-## Slumpen som tänker efter
+## Random, but it makes sense
 
-Vanliga slumpgeneratorer blandar ord på måfå. Då får du solglasögon i skymningen, en ryggtatuering som göms av håret eller ett leende på en kvinna som går bort från kameran.
+Most random generators just throw words together. You get sunglasses at dusk, a back tattoo hidden behind long hair, or a smile on a woman walking away from the camera.
 
-Här passar delarna ihop. Prompten nämner bara det som syns i posen, och val som krockar med varandra sorteras bort innan du ser dem.
+Here the parts fit together. The prompt only names what can be seen in the pose, and choices that clash are ruled out before you get to them.
 
-> A woman in her late twenties with honey skin, long wavy copper red hair, a very full bust and a warm natural smile, wearing an emerald green halterneck bikini with gold hardware, standing relaxed with one hand on her hip on seaside rocks below a colorful Amalfi Coast village. Warm golden-hour sunlight casts long soft shadows. Full-length shot. High-end swimwear editorial photography with realistic skin texture.
+> A woman in her late twenties with honey skin, long wavy copper red hair, a medium bust and a warm natural smile, wearing an emerald green halterneck bikini with gold hardware, standing relaxed with one hand on her hip on seaside rocks below a colorful Amalfi Coast village. Warm golden-hour sunlight casts long soft shadows. Full-length shot. High-end swimwear editorial photography with realistic skin texture.
 
-## Det här får du
+## What you get
 
-- **Full kontroll över det du vill.** Lås en färg, en pose eller en plats, så slumpas bara resten.
-- **En figur som visar vad du ändrar.** Byt bikinifärg och bikinin tänds i den nya färgen. Välj en pose bakifrån och hon vänder sig om.
-- **En prompt du kan klicka i.** Klicka på en fras för att se alla alternativ för just den.
-- **Upp till 500 unika prompter på en gång**, färdiga att kopiera till ComfyUI.
-- **Hela meningar i en fast ordning**, från kvinnan och bikinin till ljuset och stilen.
+- **Control where you want it.** Lock a color, a pose or a location, and only the rest is random.
+- **A figure that shows what you are changing.** Pick a new bikini color and the bikini lights up in it. Pick a pose from behind and she turns around.
+- **A prompt you can click.** Click any phrase to see every alternative for it.
+- **Up to 500 unique prompts at once**, ready to paste into ComfyUI.
+- **Full sentences in a steady order**, from the woman and the bikini to the light and the style.
 
-## Mycket att välja på
+## Plenty to choose from
 
 | | |
 |---|---|
-| **50** färger | **52** platser, från Bohuslän till Maldiverna |
-| **25** bikinimodeller | **35** mönster och tyger |
-| **38** frisyrer | **28** hårfärger |
-| **27** detaljer, som spetskant och guldspännen | **42** accessoarer |
-| **16** tatueringar på **9** ställen | **22** fotostilar |
+| **50** colors | **52** locations, from the Swedish coast to the Maldives |
+| **25** bikini cuts | **35** patterns and fabrics |
+| **38** hairstyles | **28** hair colors |
+| **27** details, such as lace trim and gold hardware | **42** accessories |
+| **16** tattoos in **9** placements | **22** photo styles |
 
-![Placering av tatuering, med en helärm markerad på figuren](bilder/tatuering.webp)
+![A pose from behind, with the figure turned around to match](images/from-behind.webp)
 
-## Kom igång
+## Get started
 
-1. [Öppna generatorn](https://astraltrance.github.io/flux-bikini-prompt-generator/).
-2. Klicka på **Slumpa ny prompt** tills du hittar något du gillar.
-3. Lås det du vill behålla med hänglåset och slumpa vidare.
-4. Klicka på **Kopiera** och klistra in i Flux.
+1. [Open the generator](https://astraltrance.github.io/flux-bikini-prompt-generator/).
+2. Click **New random prompt** until you find something you like.
+3. Lock what you want to keep with the padlock, and keep shuffling.
+4. Click **Copy** and paste the prompt into Flux.
 
-**Vill du ha henne bakifrån?** Välj posen **Går bort** eller **Ryggen mot kameran**. Med **Går, fri vinkel** och **Ej angiven** väljer Flux själv vinkeln.
+**Want her seen from behind?** Pick the pose **Walking away** or **Back to camera**. With **Walking, any angle** and **Not specified**, Flux picks the angle itself.
 
-## Kör den på din egen dator
+## Run it on your own computer
 
-Hela generatorn är en enda fil. Ladda ner [`index.html`](index.html) och dubbelklicka på den. Inget konto och ingen installation, och den fungerar även utan internet. Dina val sparas bara i din egen webbläsare.
+The whole generator is a single file. Download [`index.html`](index.html) and double-click it. There is no account and no setup, and it works offline too. Your choices are saved only in your own browser.
