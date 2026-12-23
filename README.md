@@ -32,7 +32,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 | **25** bikini cuts | **35** patterns and fabrics |
 | **38** hairstyles | **28** hair colors |
 | **27** details, such as lace trim and gold hardware | **42** accessories |
-| **16** tattoos in **9** placements | **22** photo styles |
+| **16** tattoos in **9** placements | **23** photo styles |
 
 ![A pose from behind, with the figure turned around to match](images/from-behind.webp)
 
@@ -44,6 +44,8 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 4. Click **Copy** and paste the prompt into Flux.
 
 **Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt.
+
+**Bust size ignored?** Use **Half body** under Framing. In our tests Flux followed a large bust there, but rarely when the whole body was in the picture, so the generator only offers the larger sizes in closer views.
 
 **Want her seen from behind?** Pick the pose **Walking away** or **Back to camera**. With **Walking, any angle** and **Not specified**, Flux picks the angle itself.
 
