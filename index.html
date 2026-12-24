@@ -98,7 +98,7 @@ age:['Age',[['25–29','A woman in her late twenties'],['30–34','A woman in he
 skin:['Skin tone',[['Not specified',''],['Porcelain','porcelain skin'],['Light','fair skin'],['Peach','light peach skin'],['Beige','warm beige skin'],['Olive','olive skin'],['Tanned','sun-kissed skin'],['Honey','honey skin'],['Caramel','caramel skin'],['Bronze','bronze skin'],['Warm brown','rich brown skin'],['Dark brown','deep brown skin'],['Ebony','deep ebony skin']]],
 hc:['Hair color',[['Dark brown','dark brown'],['Black','black'],['Chestnut','chestnut'],['Honey blonde','honey blonde'],['Copper red','copper red'],['Silver gray','silver grey'],['Platinum blonde','platinum blonde'],['Ash blonde','ash blonde'],['Golden blonde','golden blonde'],['Strawberry blonde','strawberry blonde'],['Dirty blonde','dark blonde'],['Light brown','light brown'],['Caramel brown','caramel brown'],['Chocolate brown','rich chocolate brown'],['Ash brown','ash brown'],['Mahogany','mahogany'],['Auburn','auburn'],['Ginger','ginger'],['Burgundy','burgundy red'],['Blue-black','blue-black'],['White','snow white'],['Blush pink','pastel pink'],['Rose gold','rose gold'],['Lavender','lavender'],['Blue','deep blue'],['Turquoise','teal'],['Brown, blonde highlights','sun-streaked brown'],['Dark to blonde ombre','brown-to-blonde ombre']]],
 hs:['Hairstyle',[['Long wavy','long wavy {} hair'],['Long straight','long straight {} hair'],['Short bob','a short {} bob'],['Curly','voluminous curly {} hair'],['Low bun','{} hair in a low bun'],['Braid','{} hair in a loose braid'],['High ponytail','{} hair in a high ponytail'],['Pixie','a cropped {} pixie cut'],['Long bob','a shoulder-length {} lob'],['Bob with bangs','a sleek {} bob with blunt bangs'],['Curtain bangs','long {} hair with curtain bangs'],['Long, blunt bangs','long straight {} hair with full bangs'],['Shag','a layered {} shag haircut'],['Beach waves','tousled {} beach waves'],['Hollywood waves','glossy {} Hollywood waves'],['Corkscrew curls','tight {} coily curls'],['Afro','a rounded {} afro'],['Box braids','long {} box braids'],['Two braids','{} hair in two Dutch braids'],['Fishtail braid','{} hair in a side fishtail braid'],['Crown braid','{} hair in a braided crown'],['High bun','{} hair in a messy top knot'],['Half-up','long {} hair worn half up'],['Low ponytail','{} hair in a sleek low ponytail'],['Slicked-back wet','wet {} hair slicked back'],['Side part','shoulder-length {} hair with a deep side part'],['Claw clip','{} hair pinned up in a claw clip'],['Shoulder-length curly','shoulder-length curly {} hair'],['Wolf cut','a shaggy {} wolf cut'],['Butterfly cut','long {} hair in a layered butterfly cut'],['Bubble ponytail','{} hair in a bubble ponytail'],['Space buns','{} hair in two space buns'],['Side ponytail','{} hair in a loose side ponytail'],['French twist','{} hair in a French twist'],['Low chignon','{} hair in a twisted low chignon'],['Angled bob','an angled {} bob'],['Finger waves','short {} hair in retro finger waves'],['Side-swept bangs','long {} hair with side-swept bangs']]],
-bust:['Bust size',[['Not specified',''],['Small','a small bust'],['Medium','a medium bust'],['Large','a full bust'],['Very large','a very full bust']]],
+bust:['Bust size',[['Not specified',''],['Small','a small bust'],['Medium','a medium bust'],['Large','a large, heavy bust','curvy'],['Very large','a large, heavy bust','curvy, full-figured']]],
 ex:['Expression',[['Warm smile','a warm natural smile'],['Laughing','a joyful laugh'],['Calm','a calm, composed expression'],['Confident','a confident look'],['Dreamy','a dreamy, distant look'],['Beaming smile','a bright, beaming smile'],['Soft smile','a soft, subtle smile'],['Playful','a playful grin'],['Content','a content, relaxed expression'],['Not specified','']]],
 col:['Bikini color',C],
 col2:['Pattern color',C],
@@ -144,9 +144,8 @@ const LAB=C.map(c=>lab(c[2])),NEAR=LAB.map(a=>LAB.map(b=>Math.hypot(...a.map((v,
 // Flowers only get colors that flowers usually have
 const FLOWER=['Flower in hair','Flower lei'],BLOOM=['Red','White','Sunny yellow','Coral','Lavender','Burgundy','Cherry red','Tomato red','Orange','Apricot','Peach','Lemon yellow','Butter yellow','Ivory','Purple','Plum','Lilac','Fuchsia','Hot pink','Bubblegum pink','Blush pink','Dusty rose'];
 const tint=(a,c)=>!FLOWER.includes(D.acc[1][a][0])||BLOOM.includes(C[c][0]);
-// Flux ignores a large bust when the whole body is in the picture, so those sizes need a closer view
-const BIG=i=>/full/.test(D.bust[1][i]?.[1]||''),CLOSE=[...D.shot[1].keys()].filter(i=>['Three-quarter','Half body'].includes(D.shot[1][i][0])),HALF=D.shot[1].findIndex(o=>o[0]==='Half body'),roomy=(b,s)=>!BIG(b)||CLOSE.includes(s);
-const allow=(k,i)=>k==='shot'?roomy(lock.bust,i):k==='pose'?!['bust','hip','ex'].some(x=>D[x][1][lock[x]]?.[1]&&!SEES[x](i)):!PA[k]||lock[PA[k]]==null||uses(k,i)&&(k!=='acc'||tint(i,lock.acol));
+const HALF=D.shot[1].findIndex(o=>o[0]==='Half body');
+const allow=(k,i)=>k==='pose'?!['bust','hip','ex'].some(x=>D[x][1][lock[x]]?.[1]&&!SEES[x](i)):!PA[k]||lock[PA[k]]==null||uses(k,i)&&(k!=='acc'||tint(i,lock.acol));
 // Conflicts: [category, labels, category, labels] may not appear together
 const HAT=['Straw hat','Bucket hat','Baseball cap','Sun visor','Floppy raffia hat'],STUDIO=D.place[1].filter(o=>o[2]==='s').map(o=>o[0]),
  but=(k,a)=>D[k][1].map(o=>o[0]).filter(x=>!a.includes(x));
@@ -216,15 +215,13 @@ const dom=(k,s)=>s[k]!=null?[s[k]]:ALL[k];
 // Walks through combinations of pose, location and accessory. The rest depend only on those and are counted separately.
 // Locations with the same rules give the same count, so each such group is counted once per pose.
 const KEY=ALL.place.map(w=>[M.placelight[w],M.placeshot[w],M.placestyle[w],ALL.pose.map(p=>M.poseplace[p][w])].map(r=>r.map(Number).join('')).join()),n01=(x,r)=>{let c=0;for(const i of x)if(r(i))c++;return c};
-// Number of framings, each counted once per bust size that fits it
-const SIZES=ALL.shot.map(s=>ALL.bust.filter(b=>roomy(b,s)).length),nb=(p,t)=>SEES.bust(p)&&lock.bust==null?t.reduce((n,i)=>n+SIZES[i],0):t.length;
-function walk(s,fn,t=-1,v){const on=k=>dom(k,s).filter(i=>inkOK(t,k,i)),L=dom('light',s),H=on('hs'),S=on('shot').filter(i=>allow('shot',i)&&(v==null||+(i===HALF)===v>>3)),Y=dom('style',s),A=on('acc').filter(i=>allow('acc',i)&&(v==null||grp[i]===(v>>1&3))),W=dom('place',s).filter(i=>allow('place',i));
+function walk(s,fn,t=-1,v){const on=k=>dom(k,s).filter(i=>inkOK(t,k,i)),L=dom('light',s),H=on('hs'),S=on('shot').filter(i=>v==null||+(i===HALF)===v>>3),Y=dom('style',s),A=on('acc').filter(i=>allow('acc',i)&&(v==null||grp[i]===(v>>1&3))),W=dom('place',s).filter(i=>allow('place',i));
  if(!A.length||!S.length)return false;
  for(const p of on('pose'))if((v==null||+isBack(p)===(v&1))&&allow('pose',p)){const memo={};for(const w of W){let r=memo[KEY[w]];
   if(!r){r=memo[KEY[w]]=[];if(!M.poseplace[p][w])continue;
    const l=L.filter(i=>M.placelight[w][i]),y=n01(Y,i=>M.posestyle[p][i]&&M.placestyle[w][i]);if(!l.length||!y)continue;
    const h=H.filter(i=>M.posehs[p][i]),t=S.filter(i=>M.poseshot[p][i]&&M.placeshot[w][i]);if(!h.length||!t.length)continue;
-   for(const a of A){if(!M.poseacc[p][a])continue;const q=n01(l,i=>M.acclight[a][i])*n01(h,i=>M.acchs[a][i])*nb(p,t.filter(i=>M.accshot[a][i]))*y;if(q)r.push([q,a])}}
+   for(const a of A){if(!M.poseacc[p][a])continue;const q=n01(l,i=>M.acclight[a][i])*n01(h,i=>M.acchs[a][i])*n01(t,i=>M.accshot[a][i])*y;if(q)r.push([q,a])}}
   for(const[q,a]of r)if(fn(q,w,a,p))return true}}return false}
 // The direction is tried separately (0 front, 1 back), since cuts with front details do not suit back views
 const FRONT=new Set(['Knot front','Twist bandeau','Wrap front','Ring detail','Balconette','Square neck','Sporty'].map(x=>ix('cut',x))),
@@ -240,7 +237,7 @@ const suits=(s,t=-1,v=0)=>dom('pat',s).some(p=>allow('pat',p)&&dom('cut',s).some
 const inks=s=>s.tat===0||s.tat==null&&s.tpl==null?[-1]:dom('tpl',s).filter(t=>s.tat!=null?inkOK(t,'tat',s.tat):ALL.tat.some(i=>i&&inkOK(t,'tat',i)));
 const pairs=s=>inks(s).flatMap(t=>VIEW.map(v=>[t,v]));
 const can=s=>inks(s).some(t=>VIEW.some(v=>suits(s,t,v)&&walk(s,()=>true,t,v)));
-const twin=(k,s)=>k==='bust'&&s.shot!=null?ALL[k].filter(i=>roomy(i,s.shot)):k==='tpl'?s.tat===0?ALL.tpl:ALL.tpl.filter(i=>can({...s,tpl:i})):TW[k]?ALL[k].filter(i=>s[TW[k]]==null||!near(i,s[TW[k]])):k==='acol'&&s.acc!=null?ALL[k].filter(i=>tint(s.acc,i)):ALL[k];
+const twin=(k,s)=>k==='tpl'?s.tat===0?ALL.tpl:ALL.tpl.filter(i=>can({...s,tpl:i})):TW[k]?ALL[k].filter(i=>s[TW[k]]==null||!near(i,s[TW[k]])):k==='acol'&&s.acc!=null?ALL[k].filter(i=>tint(s.acc,i)):ALL[k];
 const dead=k=>{const p=CH[k];return !!p&&lock[p]!=null&&!needs(k,lock[p])};
 const opts=(k,s)=>{const o={...s};delete o[k];
  if(G.includes(k)){const T=pairs(o).filter(([t,v])=>suits(o,t,v));return ALL[k].filter(i=>allow(k,i)&&T.some(([t,v])=>inkOK(t,k,i)&&walk({...o,[k]:i},()=>true,t,v)))}
@@ -248,7 +245,6 @@ const opts=(k,s)=>{const o={...s};delete o[k];
  if(k==='pat'||k==='cut'||k==='det'){const T=pairs(o).filter(([t,v])=>walk(o,()=>true,t,v));return ALL[k].filter(i=>allow(k,i)&&T.some(([t,v])=>suits({...o,[k]:i},t,v)))}
  if(dead(k))return[];const p=CH[k];
  if(p&&p!=='pat'&&!dom(p,lock).some(i=>needs(k,i)&&can({...lock,[p]:i})))return[];
- if(k==='bust'&&o.shot==null&&!CLOSE.some(s=>dom(p,lock).some(i=>needs(k,i)&&can({...lock,[p]:i,shot:s}))))return ALL[k].filter(i=>!BIG(i));
  return twin(k,o).filter(i=>allow(k,i))};
 // Random weights: solid and no accessory around 30%, unusual hair colors less often
 const RARE=['White','Blush pink','Rose gold','Lavender','Blue','Turquoise'];
@@ -256,7 +252,7 @@ const wt=(k,i)=>k==='acc'&&!i?17:k==='pat'&&!i?14:k==='det'&&!i?24:k==='skin'&&!
 const pick=(k,a)=>{let t=0;for(const i of a)t+=wt(k,i);t*=Math.random();for(const i of a)if((t-=wt(k,i))<0)return i;return a[a.length-1]};
 // The tattoo is chosen last, so it adapts to the scene and not the other way around
 const INK=['tat','tpl'],ORD=[...G,...K.filter(k=>!G.includes(k)&&!INK.includes(k)),...INK];
-const roll=s=>{const r={...s};for(const k of ORD)if(r[k]==null)r[k]=pick(k,CH[k]||TW[k]?twin(k,r):opts(k,r));if(lock.bust==null&&!roomy(r.bust,r.shot))r.bust=pick('bust',twin('bust',r));return r};
+const roll=s=>{const r={...s};for(const k of ORD)if(r[k]==null)r[k]=pick(k,CH[k]||TW[k]?twin(k,r):opts(k,r));return r};
 // Keep as much of c as possible, reroll whatever conflicts with the locks or with must
 const keep=(c,must={})=>{const r={...lock,...must};for(const k of ORD)if(r[k]==null&&c?.[k]!=null&&(k!=='acol'||r.acc!=null)&&(CH[k]||TW[k]?twin(k,r):opts(k,r)).includes(c[k]))r[k]=c[k];return roll(r)};
 // Reroll the rest of c without letting an unlocked tattoo steer it. The tattoo stays if it fits, otherwise it moves.
@@ -266,9 +262,11 @@ const redo=c=>{if(!c.tat||c.tpl==null)return roll(c);const b={...c};for(const k 
 const sum=a=>{const l=a.pop(),p=a.at(-1);return!p?l:a.join(', ')+(/ and /.test(l)?', ':/ and /.test(p)?', and ':' and ')+l};
 // What she stands on, so that a boat or a studio does not get land under her feet
 const ground=p=>{const[,s,t]=D.place[1][p];return t==='y'?'deck':/jetty/.test(s)?'planks':t==='s'||t==='i'?'floor':'ground'};
+// Larger busts need a word for her figure as well: Flux ignores the size on its own
 // Shorts replace the bikini bottoms, so only the top is named. Otherwise Flux draws both on top of each other.
-const parts=(c,w=(k,s)=>s)=>{const g=k=>{const s=D[k][1][c[k]][1];return s&&w(k,s)},a=g('acc').replace('a {}',()=>an(g('acol'))).replace('{}',g('acol')),t=g('det'),two=uses('pat',c.pat);return[
-`${g('age')} with ${sum([g('skin'),g('hs').replace('{}',()=>g('hc')),SEES.bust(c.pose)?g('bust'):'',SEES.hip(c.pose)?g('hip'):'',c.tat?g('tat')+' '+g('tpl'):'',SEES.ex(c.pose)?g('ex'):''].filter(Boolean))}`,
+const parts=(c,w=(k,s)=>s)=>{const g=k=>{const s=D[k][1][c[k]][1];return s&&w(k,s)},a=g('acc').replace('a {}',()=>an(g('acol'))).replace('{}',g('acol')),t=g('det'),two=uses('pat',c.pat);
+ fig=SEES.bust(c.pose)&&D.bust[1][c.bust][2],who=fig?g('age').replace(/\bAn? /,()=>'A '+w('bust',fig)+' '):g('age');return[
+`${who} with ${sum([g('skin'),g('hs').replace('{}',()=>g('hc')),SEES.bust(c.pose)?g('bust'):'',SEES.hip(c.pose)?g('hip'):'',c.tat?g('tat')+' '+g('tpl'):'',SEES.ex(c.pose)?g('ex'):''].filter(Boolean))}`,
 `, wearing ${an([g('col')+(two?' and '+g('col2'):''),g('pat'),D.acc[1][c.acc][0]==='Denim shorts'?g('cut').replace('bikini','bikini top'):g('cut')].filter(Boolean).join(' '))}${t?' with '+t:''}${a?(t?', and ':' and ')+a:''}`,g('pose')?`, ${g('pose')}`:',',` ${g('place').replace('{}',g('bg'))}.`,` ${g('light')}.`,`${g('shot').replace('the ground','the '+ground(c.place))}. `,` ${g('style')}.`]};
 // The framing goes first and names feet and ground: Flux often crops the legs when it comes last or only says full-length
 const line=(c,w)=>{const p=parts(c,w);if(c.shot===HALF){p[5]=p[5].replace('. ',' ');p[0]=p[0].replace('A','a')}return p[5]+p.filter((_,i)=>i!==5).join('')};
@@ -279,7 +277,7 @@ const batch=(n,s=lock)=>{const u=new Set;for(let t=0;u.size<n&&t<n*40;t++)u.add(
 // The count only depends on the locks, so it is recomputed only when they change
 let tKey,tVal;const total=()=>{const lk=JSON.stringify(lock);if(lk!==tKey){tVal=count();tKey=lk}return tVal};
 const count=()=>{const L=k=>lock[k]!=null?1:D[k][1].length;let m=1,sum=0;const memo={};for(const k of['age','skin','hc'])m*=L(k);
- const AC=ALL.acc.map(a=>!uses('acc',a)||lock.acol!=null?1:twin('acol',{acc:a}).length),PL=ALL.place.map(p=>uses('place',p)?L('bg'):1),PO=ALL.pose.map(o=>['hip','ex'].reduce((m,x)=>m*(SEES[x](o)?L(x):1),1));
+ const AC=ALL.acc.map(a=>!uses('acc',a)||lock.acol!=null?1:twin('acol',{acc:a}).length),PL=ALL.place.map(p=>uses('place',p)?L('bg'):1),PO=ALL.pose.map(o=>['bust','hip','ex'].reduce((m,x)=>m*(SEES[x](o)?L(x):1),1));
  for(const v of VIEW)for(const t of[-1,...dom('tpl',lock)]){const mot=t<0?+(!lock.tat&&lock.tpl==null):dom('tat',lock).filter(i=>i&&inkOK(t,'tat',i)).length;if(!mot)continue;
   const key=v+(t<0?'':['pose','hs','shot','acc','cut'].map(k=>[...TM[t][k]||[]].join()).join('|'));if(key in memo){sum+=mot*memo[key];continue}
   let q=0,w=0;walk(lock,(n,p,a,o)=>{q+=n*PO[o]*PL[p]*AC[a]},t,v);
@@ -314,7 +312,7 @@ function picker(){const k=open,off=unused(k),ok=off&&dead(k)?[]:opts(k,lock),lk=
  let no=0;for(const e of $('opts').querySelectorAll('.o')){const i=+e.dataset.v,s=lock[k]===i;e.disabled=!ok.includes(i)&&!s;no+=e.disabled;e.classList.toggle('set',s);e.classList.toggle('now',!s&&!off&&cur[k]===i);e.setAttribute('aria-pressed',s)}
  $('st').textContent=lk?`Locked to ${D[k][1][lock[k]][0]}`:off?'Not in use right now':`Random. Right now: ${D[k][1][cur[k]][0]}`;$('st').className=lk?'set':'';
  $('one').disabled=lk||off;$('lockone').disabled=!lk&&off;$('lockone').textContent=lk?'Unlock':'Lock current';
- $('why').textContent=dead(k)||off&&!ok.length?WHY[k]:off&&k==='hip'?'She is not seen from behind in this pose. If you pick a shape, the pose changes to one where she is.':off&&k==='tpl'?'No tattoo right now. If you pick a placement, a matching design is chosen at random.':off&&k==='ex'?'Her face may not be visible in this pose. If you pick an expression, the pose changes to one where it is.':off&&k==='bust'?'She may not be seen from the front in this pose. If you pick a size, the pose changes to one where she is.':[k==='shot'?'Tip: make the image at least 768 × 1152 in Flux. Smaller images often cut off her feet.':k==='bust'?'Flux rarely draws a large bust when her whole body is in the picture, so Large and Very large only go with Half body and Three-quarter.':'',no?'Dimmed choices do not fit with what you have locked.':''].filter(Boolean).join(' ')}
+ $('why').textContent=dead(k)||off&&!ok.length?WHY[k]:off&&k==='hip'?'She is not seen from behind in this pose. If you pick a shape, the pose changes to one where she is.':off&&k==='tpl'?'No tattoo right now. If you pick a placement, a matching design is chosen at random.':off&&k==='ex'?'Her face may not be visible in this pose. If you pick an expression, the pose changes to one where it is.':off&&k==='bust'?'She may not be seen from the front in this pose. If you pick a size, the pose changes to one where she is.':[k==='shot'?'Tip: make the image at least 768 × 1152 in Flux. Smaller images often cut off her feet.':k==='bust'?'Large and Very large also give her a curvier body, because Flux hardly reacts to bust size alone. Small and Medium look much the same. Try several seeds: the figure varies a lot.':'',no?'Dimmed choices do not fit with what you have locked.':''].filter(Boolean).join(' ')}
 // The picture lights up the part being edited, or the one being pointed at
 const ZONE={tat:['body','face','tk'],tpl:['body','face','tk'],age:['body','face'],skin:['body','face'],hs:['hair'],hc:['hair'],ex:['face'],bust:['top_'],hip:['body','face','seat'],acc:['bag'],acol:['bag'],pose:['body','face','hair','suit'],place:['gr'],bg:['gr'],light:['sun'],shot:['shot'],style:['style']};
 for(const e of document.querySelectorAll('.m')){const m=`url(${e.firstElementChild.src}) 0 0/100% 100%`;e.style.webkitMask=m;e.style.mask=m}

@@ -45,7 +45,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 
 **Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt.
 
-**Bust size ignored?** Use **Half body** under Framing. In our tests Flux followed a large bust there, but rarely when the whole body was in the picture, so the generator only offers the larger sizes in closer views.
+**Want a larger bust?** Flux hardly reacts to bust size alone, so **Large** and **Very large** also describe a curvier body. That worked in close, three-quarter and full-body views in our tests. The same prompt can still give quite different figures, so try several seeds.
 
 **Want her seen from behind?** Pick the pose **Walking away** or **Back to camera**. With **Walking, any angle** and **Not specified**, Flux picks the angle itself.
 
