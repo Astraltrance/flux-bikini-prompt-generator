@@ -31,7 +31,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 | **50** colors | **52** locations, from the Swedish coast to the Maldives |
 | **25** bikini cuts | **35** patterns and fabrics |
 | **38** hairstyles | **28** hair colors |
-| **27** details, such as lace trim and gold hardware | **42** accessories |
+| **27** details, such as lace trim and gold hardware | **39** accessories and **8** kinds of footwear |
 | **16** tattoos in **9** placements | **23** photo styles |
 
 ![A pose from behind, with the figure turned around to match](images/from-behind.webp)
@@ -43,7 +43,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 3. Lock what you want to keep with the padlock, and keep shuffling.
 4. Click **Copy** and paste the prompt into Flux.
 
-**Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt.
+**Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt. Full length and Wide shot always name her footwear, because Flux shows her feet far more often when it has shoes to draw. **Barefoot** is there too, but it usually gets cropped.
 
 **Not quite right?** Work like a photo shoot: run the same prompt with at least four different seeds and keep the best picture.
 
