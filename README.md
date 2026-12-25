@@ -45,6 +45,8 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 
 **Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt.
 
+**Not quite right?** Work like a photo shoot: run the same prompt with at least four different seeds and keep the best picture.
+
 **Want another figure?** Pick **Slim**, **Curvy** or **Plus-size** under Body type. Without one, Flux tends to draw a slim woman. Flux hardly reacts to bust size alone, so **Large** goes together with Curvy or Plus-size. The same prompt can still give quite different figures, so try several seeds.
 
 **Want her seen from behind?** Pick the pose **Walking away** or **Back to camera**. With **Walking, any angle** and **Not specified**, Flux picks the angle itself.
