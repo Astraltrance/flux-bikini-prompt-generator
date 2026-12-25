@@ -41,7 +41,7 @@ Here the parts fit together. The prompt only names what can be seen in the pose,
 1. [Open the generator](https://astraltrance.github.io/flux-bikini-prompt-generator/).
 2. Click **New random prompt** until you find something you like.
 3. Lock what you want to keep with the padlock, and keep shuffling.
-4. Click **Copy** and paste the prompt into Flux.
+4. Paste the prompt into Flux. Every new prompt is copied for you, and the button turns green and says **Copied**.
 
 **Feet cut off?** Make the image at least 768 × 1152. Smaller images often lose the legs, even with the right prompt. Full length and Wide shot always name her footwear, because Flux shows her feet far more often when it has shoes to draw. **Barefoot** is there too, but it usually gets cropped.
 
